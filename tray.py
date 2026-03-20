@@ -93,7 +93,6 @@ class UsagePopup(QWidget):
         for key, label in [
             ("5h", "5h Session"),
             ("7d", "7d Weekly"),
-            ("sonnet", "Sonnet (7d)"),
         ]:
             row_layout = QHBoxLayout()
             lbl = QLabel(label)
@@ -139,7 +138,6 @@ class UsagePopup(QWidget):
     def update_data(self, data: UsageData, last_error: Optional[str]):
         self._set_row("5h", data.five_hour_pct)
         self._set_row("7d", data.seven_day_pct)
-        self._set_row("sonnet", data.sonnet_pct)
 
         elapsed = int((datetime.now() - data.fetched_at).total_seconds() / 60)
         footer = f"Updated {elapsed} min ago"
