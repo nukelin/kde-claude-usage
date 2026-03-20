@@ -224,10 +224,7 @@ class TrayManager(QSystemTrayIcon):
     def _on_data(self, data: UsageData):
         self._last_data = data
         self._last_error = None
-        peak = max(data.five_hour_pct, data.seven_day_pct)
-        if data.sonnet_pct is not None:
-            peak = max(peak, data.sonnet_pct)
-        self._set_icon(peak)
+        self._set_icon(data.five_hour_pct)
         tip = f"5h: {data.five_hour_pct:.0f}%  7d: {data.seven_day_pct:.0f}%"
         if data.sonnet_pct is not None:
             tip += f"  Sonnet: {data.sonnet_pct:.0f}%"
